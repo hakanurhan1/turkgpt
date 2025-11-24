@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Türk Tarihi Rehberi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --accent: #eab308;
+      --accent-soft: rgba(234, 179, 8, 0.12);
+      --text: #f9fafb;
+      --text-soft: #9ca3af;
+      --card: #020617;
+      --border: #1f2937;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 12px 24px;
+      width: 100%;
+    }
+
+    /* ÜST BAR */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(15,23,42,0.9), rgba(15,23,42,0.7), transparent);
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #facc15, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.4);
+      font-size: 18px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text span:first-child {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo-text span:last-child {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav button {
+      border: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.18s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(234, 179, 8, 0.6);
+      box-shadow: 0 0 0 1px rgba(250, 250, 250, 0.02);
+    }
+
+    .nav button:hover:not(.active) {
+      background: rgba(15,23,42,0.9);
+      border-color: rgba(75, 85, 99, 0.9);
+    }
+
+    /* ANA KART */
+
+    .main-card {
+      background: radial-gradient(circle at top left, #111827, #020617 55%, #000 100%);
+      border-radius: 26px;
+      padding: 16px 14px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-soft);
+      margin-top: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .main-card {
+        padding: 22px 22px 24px;
+        border-radius: 28px;
+      }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-text h1 {
+      font-size: 24px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    @media (min-width: 720px) {
+      .hero-text h1 {
+        font-size: 28px;
+      }
+    }
+
+    .hero-text p {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-highlight {
+      margin-top: 6px;
+      padding: 7px 9px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(234,179,8,0.18), rgba(15,23,42,0.8));
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      font-size: 11px;
+    }
+
+    .hero-highlight strong {
+      color: #facc15;
+    }
+
+    .hero-visual {
+      border-radius: 24px;
+      background: radial-gradient(circle at top, #1e293b, #020617 55%, #000 100%);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 0, rgba(250,204,21,0.25), transparent 55%),
+        radial-gradient(circle at 90% 100%, rgba(56,189,248,0.24), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-visual-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1;
+    }
+
+    .hero-map {
+      height: 90px;
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background:
+        linear-gradient(135deg, rgba(15,23,42,0.95), rgba(15,23,42,0.7)),
+        radial-gradient(circle at 20% 20%, rgba(251,191,36,0.32), transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(96,165,250,0.28), transparent 55%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .hero-stat {
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      background: rgba(15,23,42,0.9);
+    }
+
+    /* BÖLÜMLER */
+
+    .sections {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .sections {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .section-panel {
+      background: rgba(15,23,42,0.96);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(55,65,81,0.9);
+      padding: 10px 12px 12px;
+    }
+
+    .section-panel h2 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-panel h2 span {
+      font-size: 11px;
+      color: var(--text-soft);
+      font-weight: 400;
+    }
+
+    .section-panel + .section-panel {
+      margin-top: 10px;
+    }
+
+    .section-content {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(55,65,81,0.9);
+      background: rgba(15,23,42,0.9);
+      font-size: 11px;
+      cursor: default;
+    }
+
+    .pill strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .timeline {
+      margin-top: 6px;
+      padding-left: 4px;
+      border-left: 1px solid rgba(75,85,99,0.9);
+    }
+
+    .timeline-item {
+      padding: 5px 0 5px 10px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(234,179,8,0.18);
+    }
+
+    .timeline-year {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .timeline-title {
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .timeline-desc {
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    /* KİŞİLER LİSTESİ */
+
+    .person-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .person-card {
+      border-radius: 14px;
+      border: 1px solid rgba(55,65,81,0.9);
+      padding: 7px 9px;
+      background: radial-gradient(circle at top left, rgba(15,23,42,0.9), rgba(15,23,42,0.98));
+    }
+
+    .person-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+
+    .person-name {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .person-era {
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .person-desc {
+      font-size: 11px;
+    }
+
+    /* QUIZ */
+
+    .quiz-question {
+      margin-top: 6px;
+      padding: 7px 8px;
+      border-radius: 16px;
+      background: rgba(15,23,42,1);
+      border: 1px solid rgba(55,65,81,0.9);
+      font-size: 12px;
+    }
+
+    .quiz-options {
+      margin-top: 6px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .quiz-options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(55,65,81,0.9);
+      cursor: pointer;
+      font-size: 11px;
+      background: rgba(15,23,42,0.95);
+    }
+
+    .quiz-options input[type="radio"] {
+      accent-color: var(--accent);
+    }
+
+    .quiz-actions {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid rgba(234,179,8,0.8);
+      background: linear-gradient(135deg, rgba(234,179,8,0.95), #fbbf24);
+      color: #1f2937;
+      padding: 5px 12px;
+      font-size: 11px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 7px 14px rgba(0,0,0,0.6);
+    }
+
+    .quiz-result {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .quiz-result.correct {
+      color: #4ade80;
+    }
+
+    .quiz-result.wrong {
+      color: #fca5a5;
+    }
+
+    /* ALT KISIM */
+
+    footer {
+      margin-top: 12px;
+      font-size: 10px;
+      color: var(--text-soft);
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    /* SAYFA GÖRÜNÜRLÜK (SPA HİSSİ) */
+
+    .section-screen {
+      display: none;
+    }
+
+    .section-screen.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="top-bar">
+        <div class="logo-wrap">
+          <div class="logo-icon">𐰴</div>
+          <div class="logo-text">
+            <span>Türk Tarihi</span>
+            <span>Orta Asya’dan Cumhuriyet’e</span>
+          </div>
+        </div>
+        <nav class="nav" id="nav">
+          <button class="active" data-target="home">Genel</button>
+          <button data-target="periods">Dönemler</button>
+          <button data-target="persons">Önemli Kişiler</button>
+          <button data-target="timeline">Zaman Tüneli</button>
+          <button data-target="quiz">Quiz</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-card">
+      <!-- HERO & ÜST ÖZET (Sabit) -->
+      <section class="hero">
+        <div class="hero-text">
+          <h1>Türk Tarihi Rehberi</h1>
+          <p>
+            Orta Asya bozkırlarından Anadolu’ya uzanan binlerce yıllık Türk tarihini
+            tek ekranda keşfet. Dönemleri incele, önemli liderleri tanı, zaman tüneliyle
+            kronolojiyi takip et, quiz ile kendini test et.
+          </p>
+          <div class="hero-tags">
+            <span class="hero-tag">🏹 Orta Asya Türkleri</span>
+            <span class="hero-tag">🕋 Selçuklu &amp; Beylikler</span>
+            <span class="hero-tag">🕌 Osmanlı</span>
+            <span class="hero-tag">🌙 Cumhuriyet</span>
+          </div>
+          <div class="hero-highlight">
+            <strong>İpucu:</strong> Üst menüden “Dönemler / Önemli Kişiler / Zaman Tüneli /
+            Quiz” sekmeleri arasında geçerek tek sayfa içinde gezinebilirsin.
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-visual-inner">
+            <div class="hero-map">
+              Türk dünyasının tarihsel yolculuğunu
+              <br />
+              tek bakışta görebileceğin bir mini rehber.
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">📚 Örnek dönemler</div>
+              <div class="hero-stat">👤 Önemli liderler</div>
+              <div class="hero-stat">🗓️ Zaman tüneli</div>
+              <div class="hero-stat">🧠 Mini quiz</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALT BÖLÜMLER (SPA GÖRÜNÜMÜ) -->
+      <section class="sections">
+        <!-- SOL PANEL (Ekrana göre içerik değişiyor) -->
+        <div id="screens-left">
+          <!-- GENEL EKRAN -->
+          <div id="home" class="section-screen active">
+            <div class="section-panel">
+              <h2>Uygulama Özeti <span>Tek sayfa – HTML tabanlı</span></h2>
+              <div class="section-content">
+                Bu prototip, Türk tarihine giriş için tasarlanmış tek sayfalık bir web uygulamasıdır.
+                Yapı tamamen HTML, CSS ve çok az JavaScript ile kurulmuştur. İleride:
+                <ul style="margin-top:6px; padding-left:18px;">
+                  <li>Veritabanı ile beslenen dinamik içerik</li>
+                  <li>Günlük bildirim, gelişmiş quiz sistemi</li>
+                  <li>Mobil uygulamaya dönüştürme (WebView / Flutter / React Native)</li>
+                </ul>
+                gibi özellikler rahatlıkla eklenebilir.
+              </div>
+            </div>
+
+            <div class="section-panel">
+              <h2>Mimari Fikir <span>Sonradan genişletilebilir</span></h2>
+              <div class="section-content">
+                Bu sayfayı ileride:
+                <div class="pill-row" style="margin-top:6px;">
+                  <div class="pill"><strong>API</strong> ile besleyebilirsin</div>
+                  <div class="pill"><strong>PHP</strong> backend’e bağlayabilirsin</div>
+                  <div class="pill">Mobil uygulamada <strong>WebView</strong> olarak kullanabilirsin</div>
+                  <div class="pill">SEO için <strong>statik hosting</strong> ile yayınlayabilirsin</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DÖNEMLER EKRANI -->
+          <div id="periods" class="section-screen">
+            <div class="section-panel">
+              <h2>Tarihî Dönemler <span>Örnek veri – statik</span></h2>
+              <div class="section-content">
+                Aşağıda, Türk tarihine dair bazı temel dönemler örnek olarak listelenmiştir.
+                Gerçek projede bu listeyi çok daha ayrıntılı yapıp veritabanından çekebiliriz.
+                <div class="pill-row" style="margin-top:8px;">
+                  <div class="pill">
+                    <strong>Göktürk Kağanlığı</strong><br />
+                    <span style="font-size:10px;">552 – 744 • Orta Asya’da “Türk” adını resmi olarak kullanan ilk devlet.</span>
+                  </div>
+                  <div class="pill">
+                    <strong>Büyük Selçuklu Devleti</strong><br />
+                    <span style="font-size:10px;">1040 – 1157 • İran, Anadolu ve Ortadoğu’da hâkim güç.</span>
+                  </div>
+                  <div class="pill">
+                    <strong>Anadolu Selçuklu Devleti</strong><br />
+                    <span style="font-size:10px;">1077 – 1308 • Anadolu’nun Türkleşmesinde kilit rol.</span>
+                  </div>
+                  <div class="pill">
+                    <strong>Osmanlı Devleti</strong><br />
+                    <span style="font-size:10px;">1299 – 1922 • Üç kıtaya yayılan imparatorluk.</span>
+                  </div>
+                  <div class="pill">
+                    <strong>T.C. – Cumhuriyet Dönemi</strong><br />
+                    <span style="font-size:10px;">1923 – • Ulus devlet, laik ve çağdaş Türkiye.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ÖNEMLİ KİŞİLER EKRANI -->
+          <div id="persons" class="section-screen">
+            <div class="section-panel">
+              <h2>Önemli Kişiler <span>Liderler &amp; devlet adamları</span></h2>
+              <div class="section-content">
+                Bu bölümde her lider için ayrı profil sayfası yapılabilir. Şimdilik örnek kartlar var:
+                <div class="person-list">
+                  <div class="person-card">
+                    <div class="person-header">
+                      <div class="person-name">Mete Han</div>
+                      <div class="person-era">MÖ 3. yy • Asya Hun Devleti</div>
+                    </div>
+                    <div class="person-desc">
+                      Türk tarihinin bilinen ilk büyük hükümdarlarından biridir. Ordu teşkilatını güçlendirdi,
+                      “onlu sistem”e öncülük ettiği kabul edilir.
+                    </div>
+                  </div>
+
+                  <div class="person-card">
+                    <div class="person-header">
+                      <div class="person-name">Bilge Kağan</div>
+                      <div class="person-era">8. yy • II. Göktürk Devleti</div>
+                    </div>
+                    <div class="person-desc">
+                      Orhun Yazıtları’nda adını gördüğümüz Göktürk hükümdarıdır. Devletin güçlenmesi,
+                      halkın refahı ve bilgece öğütleriyle tanınır.
+                    </div>
+                  </div>
+
+                  <div class="person-card">
+                    <div class="person-header">
+                      <div class="person-name">Fatih Sultan Mehmet</div>
+                      <div class="person-era">15. yy • Osmanlı Devleti</div>
+                    </div>
+                    <div class="person-desc">
+                      1453’te İstanbul’u fethederek Orta Çağ’ın kapanıp Yeni Çağ’ın başlamasına
+                      sembolik bir zemin hazırlamıştır.
+                    </div>
+                  </div>
+
+                  <div class="person-card">
+                    <div class="person-header">
+                      <div class="person-name">Gazi Mustafa Kemal Atatürk</div>
+                      <div class="person-era">20. yy • Türkiye Cumhuriyeti</div>
+                    </div>
+                    <div class="person-desc">
+                      Milli Mücadele’nin başkomutanı ve Türkiye Cumhuriyeti’nin kurucusudur. Siyasi,
+                      hukuki, eğitim ve kültür alanında köklü inkılaplar gerçekleştirmiştir.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ZAMAN TÜNELİ EKRANI -->
+          <div id="timeline" class="section-screen">
+            <div class="section-panel">
+              <h2>Zaman Tüneli <span>Örnek kronoloji</span></h2>
+              <div class="section-content">
+                Aşağıda, Türk tarihine dair birkaç önemli tarih örnek olarak verilmiştir:
+                <div class="timeline">
+                  <div class="timeline-item">
+                    <div class="timeline-year">MÖ 209</div>
+                    <div class="timeline-title">Mete Han'ın tahta çıkışı</div>
+                    <div class="timeline-desc">
+                      Asya Hun Devleti’nin güçlenmesinde kritik bir dönüm noktası kabul edilir.
+                    </div>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-year">552</div>
+                    <div class="timeline-title">Göktürk Kağanlığı'nın kuruluşu</div>
+                    <div class="timeline-desc">
+                      Bumin Kağan önderliğinde Orta Asya’da “Türk” adını taşıyan devlet kuruldu.
+                    </div>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-year">1071</div>
+                    <div class="timeline-title">Malazgirt Zaferi</div>
+                    <div class="timeline-desc">
+                      Alparslan komutasındaki Selçuklu ordusu Bizans’a karşı büyük bir zafer kazanarak
+                      Anadolu’nun kapılarını Türklere açtı.
+                    </div>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-year">1453</div>
+                    <div class="timeline-title">İstanbul’un Fethi</div>
+                    <div class="timeline-desc">
+                      Fatih Sultan Mehmet’in fethiyle Osmanlı, güçlü bir imparatorluk hâline gelirken
+                      dünya tarihinin akışı değişti.
+                    </div>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-year">1923</div>
+                    <div class="timeline-title">Türkiye Cumhuriyeti’nin ilanı</div>
+                    <div class="timeline-desc">
+                      29 Ekim 1923’te cumhuriyet yönetimine geçildi ve modern Türkiye devleti kuruldu.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUIZ EKRANI -->
+          <div id="quiz" class="section-screen">
+            <div class="section-panel">
+              <h2>Mini Quiz <span>Kendini test et</span></h2>
+              <div class="section-content">
+                Bu, tek soruluk örnek bir quiztir. Gerçek uygulamada soruları veritabanından
+                dinamik olarak çekebiliriz.
+                <div class="quiz-question">
+                  <strong>Soru:</strong> Aşağıdaki olaylardan hangisi 1071 yılında gerçekleşmiştir?
+                  <div class="quiz-options">
+                    <label>
+                      <input type="radio" name="q1" value="a" />
+                      Mete Han’ın tahta çıkışı
+                    </label>
+                    <label>
+                      <input type="radio" name="q1" value="b" />
+                      Malazgirt Zaferi
+                    </label>
+                    <label>
+                      <input type="radio" name="q1" value="c" />
+                      İstanbul’un Fethi
+                    </label>
+                    <label>
+                      <input type="radio" name="q1" value="d" />
+                      Türkiye Cumhuriyeti’nin ilanı
+                    </label>
+                  </div>
+                  <div class="quiz-actions">
+                    <button class="btn" id="quiz-submit">Cevabı Kontrol Et</button>
+                    <div class="quiz-result" id="quiz-result">
+                      Bir seçenek işaretleyip kontrol et.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-panel">
+              <h2>Gelecek Geliştirmeler <span>Quiz sistemi</span></h2>
+              <div class="section-content">
+                İleride her dönem için ayrı soru havuzu, puanlama, seviye sistemi ve
+                kullanıcı oturumu ekleyebiliriz. Bu sayfayı PHP ile yazılmış bir API’ye
+                bağlayarak:
+                <ul style="margin-top:6px; padding-left:18px;">
+                  <li>Rastgele soru çekme</li>
+                  <li>Kullanıcı bazlı puan kaydı</li>
+                  <li>“Günün sorusu” özelliği</li>
+                </ul>
+                gibi özellikler eklemek mümkün.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SAĞ PANEL (Sabit mini özet / ipucu alanı) -->
+        <aside class="section-panel">
+          <h2>Notlar &amp; Geliştirme Fikirleri <span>Proje için</span></h2>
+          <div class="section-content">
+            Bu paneli, öğretici notlar veya “günün bilgisi” için kullanabilirsin.
+            <div class="pill-row" style="margin-top:8px;">
+              <div class="pill">📱 Mobil uyumlu tasarım</div>
+              <div class="pill">💾 Sonradan API bağlanabilir</div>
+              <div class="pill">🧩 Tek sayfa (SPA hissi)</div>
+            </div>
+            <p style="margin-top:8px;">
+              <strong>Teknik not:</strong> Şu an tüm veriler HTML içinde statik duruyor.
+              Bir sonraki adımda bunu:
+            </p>
+            <ul style="margin-top:6px; padding-left:18px;">
+              <li>JSON dosyasından okuyan</li>
+              <li>veya PHP API’den çeken</li>
+            </ul>
+            bir yapıya çevirebiliriz.
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      Türk Tarihi Rehberi – Tek sayfa HTML prototip<br />
+      (Bu taslak, gerçek proje için başlangıç iskeletidir.)
+    </footer>
+  </div>
+
+  <script>
+    // ÜST MENÜ: Sekme geçişleri
+    const navButtons = document.querySelectorAll("#nav button");
+    const screens = document.querySelectorAll(".section-screen");
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        // aktif buton
+        navButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const targetId = btn.getAttribute("data-target");
+
+        // aktif ekran
+        screens.forEach((s) => {
+          if (s.id === targetId) {
+            s.classList.add("active");
+          } else {
+            s.classList.remove("active");
+          }
+        });
+      });
+    });
+
+    // QUIZ: Basit kontrol (doğru cevap "b" => Malazgirt Zaferi)
+    const quizSubmit = document.getElementById("quiz-submit");
+    const quizResult = document.getElementById("quiz-result");
+
+    if (quizSubmit) {
+      quizSubmit.addEventListener("click", () => {
+        const selected = document.querySelector("input[name='q1']:checked");
+        if (!selected) {
+          quizResult.textContent = "Lütfen bir seçenek işaretle.";
+          quizResult.className = "quiz-result";
+          return;
+        }
+
+        if (selected.value === "b") {
+          quizResult.textContent = "Doğru! 1071 yılında Malazgirt Zaferi gerçekleşmiştir.";
+          quizResult.className = "quiz-result correct";
+        } else {
+          quizResult.textContent = "Yanlış. Doğru cevap: Malazgirt Zaferi (1071).";
+          quizResult.className = "quiz-result wrong";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
